@@ -62,16 +62,22 @@ public class EnemyPatrol : MonoBehaviour
     {
         if (collision.CompareTag("Teleporter") && canTeleport)
         {
-            if (Random.value <= teleportChance)
+            Teleporter teleporter = collision.GetComponent<Teleporter>();
+
+            // Check if enemies are allowed to use this teleporter
+            if (teleporter != null && teleporter.enemyCanUse)
             {
-                Transform destination = collision.GetComponent<Teleporter>().GetDestination();
-
-                if (destination != null)
+                if (Random.value <= teleportChance)
                 {
-                    rb.position = destination.position;
-                    rb.linearVelocity = Vector2.zero;
+                    Transform destination = teleporter.GetDestination();
 
-                    StartCoroutine(TeleportCooldown());
+                    if (destination != null)
+                    {
+                        rb.position = destination.position;
+                        rb.linearVelocity = Vector2.zero;
+
+                        StartCoroutine(TeleportCooldown());
+                    }
                 }
             }
         }
@@ -81,7 +87,7 @@ public class EnemyPatrol : MonoBehaviour
     {
         canTeleport = false;
 
-        yield return new WaitForSeconds(3f);
+        yield return new WaitForSeconds(2f);
 
         canTeleport = true;
     }

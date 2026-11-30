@@ -24,7 +24,12 @@ public class PlayerTeleport : MonoBehaviour
         {
             if (currentTeleporter != null)
             {
-                transform.position = currentTeleporter.GetComponent<Teleporter>().GetDestination().position;
+                Teleporter teleporter = currentTeleporter.GetComponent<Teleporter>();
+
+                if (teleporter != null && teleporter.playerCanUse)
+                {
+                    transform.position = teleporter.GetDestination().position;
+                }
             }
         }
     }

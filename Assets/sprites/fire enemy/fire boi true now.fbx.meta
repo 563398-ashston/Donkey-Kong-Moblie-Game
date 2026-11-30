@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 53cad84b1db86c248aa3a7e7cffdc38c
+guid: 00b02538ed11d33418cdb855022bb782
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
@@ -7,18 +7,18 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: DKEye_Alb.0
-    second: {fileID: 2100000, guid: 8a104286f68bb9b4bb5604ca6b828339, type: 2}
+      name: mat1
+    second: {fileID: 2100000, guid: ac31e15a9686f6e4a888a04e64fdbf4b, type: 2}
   - first:
-      type: UnityEngine:Texture2D
+      type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: DKEye_Alb.0
-    second: {fileID: 2800000, guid: b7ad59ede63069a44bb64358d6297c20, type: 3}
+      name: mat2
+    second: {fileID: 2100000, guid: de5a16078463cf7429f5790a1eb63f85, type: 2}
   - first:
-      type: UnityEngine:Texture2D
+      type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: DK_Alb
-    second: {fileID: 2800000, guid: d481fc3bd111a0745ad05afba3115df2, type: 3}
+      name: mat4
+    second: {fileID: 2100000, guid: e4b7c7e740f5e574bad847790e5505cd, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
