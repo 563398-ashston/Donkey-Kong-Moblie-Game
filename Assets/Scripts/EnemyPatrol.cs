@@ -1,45 +1,88 @@
+
 using UnityEngine;
-using UnityEngine.UIElements;
-using UnityEngine.UIElements.Experimental;
 
 public class EnemyPatrol : MonoBehaviour
 {
-    public GameObject pointA;
-    public GameObject pointB;
+    public Transform pointA;
+    public Transform pointB;
+
+    public LayerMask groundLayer;
 
     private Rigidbody2D rb;
-    //private Animator anim;
     private Transform currentPoint;
-    private float speed;
+
+    [SerializeField] private float speed = 2f;
+
+    [SerializeField] private float teleportChance = 0.5f;
+
+    private bool canTeleport = true;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        //anim = GetComponent<Animator>();
-        currentPoint = pointB.transform;
-        //anim.SetBool("isRunning", true);
+        currentPoint = pointB;
     }
 
-    void Update()
+    void FixedUpdate()
     {
-        Vector2 point = currentPoint.position - transform.position;
-        if(currentPoint == pointB.transform)
+        // Detect the slope beneath the enemy
+        Collider2D col = GetComponent<Collider2D>();
+
+        Vector2 origin = new Vector2(col.bounds.center.x,col.bounds.max.y + 0.1f);
+
+        RaycastHit2D hit = Physics2D.Raycast(origin,Vector2.down,col.bounds.size.y + 0.5f,groundLayer);
+
+        if (hit.collider != null)
         {
-            rb.linearVelocity = new Vector2(speed, 0);
-        }
-        else
-        {
-            rb.linearVelocity = new Vector2(-speed, 0);
+            Vector2 direction = new Vector2(hit.normal.y,-hit.normal.x).normalized;
+
+            // Make sure we move towards our target
+            if (Mathf.Sign(direction.x) != Mathf.Sign(currentPoint.position.x - rb.position.x))
+            {
+                direction = -direction;
+            }
+
+            rb.linearVelocity = direction * speed;
         }
 
-        if (Vector2.Distance(transform.position, currentPoint.position) < 0.5f && currentPoint == pointB.transform)
+        // Check if we have reached the waypoint
+        if (Mathf.Abs(rb.position.x - currentPoint.position.x) < 0.2f)
         {
-            currentPoint = pointA.transform;
+            if (currentPoint == pointA)
+            {
+                currentPoint = pointB;
+            }
+            else
+            {
+                currentPoint = pointA;
+            }
         }
+    }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Teleporter") && canTeleport)
+        {
+            if (Random.value <= teleportChance)
+            {
+                Transform destination = collision.GetComponent<Teleporter>().GetDestination();
 
-        if (Vector2.Distance(transform.position, currentPoint.position) < 0.5f && currentPoint == pointA.transform)
-        {
-            currentPoint = pointB.transform;
+                if (destination != null)
+                {
+                    rb.position = destination.position;
+                    rb.linearVelocity = Vector2.zero;
+
+                    StartCoroutine(TeleportCooldown());
+                }
+            }
         }
+    }
+
+    private System.Collections.IEnumerator TeleportCooldown()
+    {
+        canTeleport = false;
+
+        yield return new WaitForSeconds(3f);
+
+        canTeleport = true;
     }
 }
