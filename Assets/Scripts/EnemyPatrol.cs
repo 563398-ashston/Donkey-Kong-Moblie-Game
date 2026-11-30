@@ -25,7 +25,6 @@ public class EnemyPatrol : MonoBehaviour
 
     void FixedUpdate()
     {
-        // Detect the slope beneath the enemy
         Collider2D col = GetComponent<Collider2D>();
 
         Vector2 origin = new Vector2(col.bounds.center.x,col.bounds.max.y + 0.1f);
