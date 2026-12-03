@@ -6,6 +6,7 @@ public class Teleporter : MonoBehaviour
 
     public bool enemyCanUse = true;
     public bool playerCanUse = true;
+    public bool barrelCanUse = true;
 
     public Transform GetDestination()
     {
