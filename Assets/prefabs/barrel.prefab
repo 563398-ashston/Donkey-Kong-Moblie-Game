@@ -102,6 +102,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1909638245509594450}
   - component: {fileID: 3569603182511313844}
+  - component: {fileID: 6400634807864441269}
   - component: {fileID: 794853115968286061}
   - component: {fileID: 7361689707363744714}
   m_Layer: 3
@@ -146,6 +147,19 @@ MonoBehaviour:
     m_Bits: 64
   speed: 20
   teleportChance: 0.2
+--- !u!114 &6400634807864441269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5707443391652663331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 071f4dee8f8a16c47ba02d27755204fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Damage
+  damage: 100
 --- !u!50 &794853115968286061
 Rigidbody2D:
   serializedVersion: 5
