@@ -18,22 +18,33 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject ControlsAndHowToPlayFirst;
     [SerializeField] private GameObject returnToMenuFirst;
 
+    private InputAction MenuClose;
+
     private bool ispaused;
 
     private void Start()
     {
         //AudioManager.instance.PlayMusic("background music");
 
-        mainMenuCanvasGO.SetActive(false);
-        returnToMenuCanvasGo.SetActive(false);
-        keyboardCanvasGO.SetActive(false);
+        PlayerInput playerInput = playerMove.GetComponent<PlayerInput>();
 
-        Time.timeScale = 1.0f;
+        MenuClose = playerInput.actions.FindAction("Player/MenuClose");
+
+        MenuClose.Enable();
+
+        mainMenuCanvasGO.SetActive(false);
+        ControlsAndHowToPlayCanvasGO.SetActive(false);
+        returnToMenuCanvasGo.SetActive(false);
+
+        Time.timeScale = 1f;
     }
 
     private void Update()
     {
-        if (InputManager.instance.MenuOpenCloseInput)
+        if (MenuClose == null)
+            return;
+
+        if (MenuClose.WasPressedThisFrame())
         {
             if (!ispaused)
             {
@@ -43,17 +54,15 @@ public class MenuManager : MonoBehaviour
             {
                 Unpause();
             }
-
         }
     }
-
 
     public void Pause()
     {
         ispaused = true;
         Time.timeScale = 0f;
 
-        playerCon.enabled = false;
+        playerMove.enabled = false;
 
         OpenMainMenu();
     }
@@ -65,108 +74,53 @@ public class MenuManager : MonoBehaviour
         ispaused = false;
         Time.timeScale = 1f;
 
-        playerCon.enabled = true;
+        playerMove.enabled = true;
 
         CloseAllMenus();
     }
+    
+
+
+
 
     //open canvas code
     private void OpenMainMenu()
     {
         mainMenuCanvasGO.SetActive(true);
-        settingsCanvasGO.SetActive(false);
+        ControlsAndHowToPlayCanvasGO.SetActive(false);
         returnToMenuCanvasGo.SetActive(false);
-        controllerCanvasGO.SetActive(false);
-        keyboardCanvasGO.SetActive(false);
-        audioCanvasGO.SetActive(false);
 
         EventSystem.current.SetSelectedGameObject(mainMenuFirst);
     }
 
-    public void OpenSettingsMenu()
+    private void OpenControlsAndHowToPlayFirstMenu()
     {
         mainMenuCanvasGO.SetActive(false);
-        settingsCanvasGO.SetActive(true);
+        ControlsAndHowToPlayCanvasGO.SetActive(true);
         returnToMenuCanvasGo.SetActive(false);
-        controllerCanvasGO.SetActive(false);
-        keyboardCanvasGO.SetActive(false);
-        audioCanvasGO.SetActive(false);
 
-        EventSystem.current.SetSelectedGameObject(settingsMenuFirst);
+        EventSystem.current.SetSelectedGameObject(ControlsAndHowToPlayFirst);
     }
 
     private void OpenReturnToMenu()
     {
         mainMenuCanvasGO.SetActive(false);
-        settingsCanvasGO.SetActive(false);
+        ControlsAndHowToPlayCanvasGO.SetActive(false);
         returnToMenuCanvasGo.SetActive(true);
-        controllerCanvasGO.SetActive(false);
-        keyboardCanvasGO.SetActive(false);
-        audioCanvasGO.SetActive(false);
 
         EventSystem.current.SetSelectedGameObject(returnToMenuFirst);
     }
 
-    private void OpenControllerMenu()
-    {
-        mainMenuCanvasGO.SetActive(false);
-        settingsCanvasGO.SetActive(false);
-        returnToMenuCanvasGo.SetActive(false);
-        controllerCanvasGO.SetActive(true);
-        keyboardCanvasGO.SetActive(false);
-        audioCanvasGO.SetActive(false);
-
-        EventSystem.current.SetSelectedGameObject(controllerMenuFirst);
-    }
-
-    private void OpenKeyboardMenu()
-    {
-        mainMenuCanvasGO.SetActive(false);
-        settingsCanvasGO.SetActive(false);
-        returnToMenuCanvasGo.SetActive(false);
-        controllerCanvasGO.SetActive(false);
-        keyboardCanvasGO.SetActive(true);
-        audioCanvasGO.SetActive(false);
-
-        EventSystem.current.SetSelectedGameObject(keyboardMenuFirst);
-    }
-
-    private void OpenAudioMenu()
-    {
-        mainMenuCanvasGO.SetActive(false);
-        settingsCanvasGO.SetActive(false);
-        returnToMenuCanvasGo.SetActive(false);
-        controllerCanvasGO.SetActive(false);
-        keyboardCanvasGO.SetActive(false);
-        audioCanvasGO.SetActive(true);
-
-        Debug.Log("first selected =", audioCanvasFirst);
-
-        EventSystem.current.SetSelectedGameObject(audioCanvasFirst);
-    }
 
     //close canvas code
     private void CloseAllMenus()
     {
         mainMenuCanvasGO.SetActive(false);
-        settingsCanvasGO.SetActive(false);
+        ControlsAndHowToPlayCanvasGO.SetActive(false);
         returnToMenuCanvasGo.SetActive(false);
-        controllerCanvasGO.SetActive(false);
-        keyboardCanvasGO.SetActive(false);
-        audioCanvasGO.SetActive(false);
 
         EventSystem.current.SetSelectedGameObject(null);
     }
-
-    public void OnSettingsPress()
-    {
-        OpenSettingsMenu();
-    }
-    public void OnSettingBackPress()
-    {
-        OpenMainMenu();
-    }
-
 
     public void OnreturnToMenuPress()
     {
@@ -180,56 +134,28 @@ public class MenuManager : MonoBehaviour
 
     public void OnConrollerMenuPress()
     {
-        OpenControllerMenu();
+        OpenControlsAndHowToPlayFirstMenu();
     }
 
     public void OnConrollerMenuBackPress()
     {
-        OpenSettingsMenu();
+        OpenMainMenu();
     }
-
-
-    public void OnKeyboardMenuPress()
-    {
-        OpenKeyboardMenu();
-    }
-
-    public void OnKeyboardMenuBackPress()
-    {
-        OpenSettingsMenu();
-    }
-
-
-    public void OnAudioMenuPress()
-    {
-        OpenAudioMenu();
-    }
-
-    public void OnAudioMenuBackPress()
-    {
-        OpenSettingsMenu();
-    }
-
 
     public void OnResumePress()
     {
         Unpause();
     }
 
-
-    public void MuteMusic(bool mute)
-    {
-        AudioManager.instance.musicMute = mute;
-        //print("music mute=" + AudioManager.instance.musicMute);
-    }
-
+    /*
     public void playButtonSFX()
     {
         AudioManager.instance.PlaySFX("buttonsfx");
     }
+    */
 
     public void QuitToFrontend()
     {
-        SceneManager.LoadScene("Frontend");
+        SceneManager.LoadScene("Front End");
     }
 }

@@ -1,7 +1,8 @@
 
 using UnityEngine;
+using System.Collections;
 
-public class BarrelScript: MonoBehaviour
+public class BarrelScript : MonoBehaviour
 {
     public Transform pointA;
     public Transform pointB;
@@ -10,24 +11,31 @@ public class BarrelScript: MonoBehaviour
 
     private Rigidbody2D rb;
     private Transform currentPoint;
+    private bool hasLanded = false;
 
-    [SerializeField] private float speed = 2f;
+    [Header("Movement")]
+    [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float fallingGravity = 3f;
 
+    [Header("Teleporting")]
     [SerializeField] private float teleportChance = 0.5f;
 
     private bool canTeleport = true;
+    private Vector2 movementDirection = Vector2.right;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         currentPoint = pointB;
+
+        movementDirection = Vector2.right;
     }
 
     void FixedUpdate()
     {
         Collider2D col = GetComponent<Collider2D>();
 
-        Vector2 origin = new Vector2(col.bounds.center.x, col.bounds.max.y + 0.1f);
+        Vector2 origin = new Vector2( col.bounds.center.x, col.bounds.max.y + 0.1f);
 
         RaycastHit2D hit = Physics2D.Raycast(origin, Vector2.down, col.bounds.size.y + 0.5f, groundLayer);
 
@@ -35,18 +43,28 @@ public class BarrelScript: MonoBehaviour
         {
             Vector2 direction = new Vector2(hit.normal.y, -hit.normal.x).normalized;
 
-            // Make sure we move towards our target
             if (Mathf.Sign(direction.x) != Mathf.Sign(currentPoint.position.x - rb.position.x))
             {
                 direction = -direction;
             }
 
-            rb.linearVelocity = direction * speed;
+            movementDirection = direction;
         }
 
-        // Check if we have reached the waypoint
+        if (hit.collider != null)
+        {
+            hasLanded = true;
+        }
+
+        if (hasLanded)
+        {
+            rb.linearVelocity = movementDirection * moveSpeed;
+        }
+
         if (Mathf.Abs(rb.position.x - currentPoint.position.x) < 0.2f)
         {
+            rb.gravityScale = fallingGravity;
+
             if (currentPoint == pointA)
             {
                 currentPoint = pointB;
@@ -64,7 +82,6 @@ public class BarrelScript: MonoBehaviour
         {
             Teleporter teleporter = collision.GetComponent<Teleporter>();
 
-            // Check if enemies are allowed to use this teleporter
             if (teleporter != null && teleporter.barrelCanUse)
             {
                 if (Random.value <= teleportChance)
@@ -74,12 +91,10 @@ public class BarrelScript: MonoBehaviour
                     if (destination != null)
                     {
                         rb.position = destination.position;
-                        rb.linearVelocity = Vector2.zero;
 
                         if (currentPoint == pointA)
                         {
                             currentPoint = pointB;
-
                         }
                         else
                         {
@@ -93,7 +108,7 @@ public class BarrelScript: MonoBehaviour
         }
     }
 
-    private System.Collections.IEnumerator TeleportCooldown()
+    private IEnumerator TeleportCooldown()
     {
         canTeleport = false;
 

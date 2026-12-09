@@ -1325,9 +1325,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: FrontendManager, Assembly-CSharp
-        m_MethodName: OnreturnToOsBackPress
+      - m_Target: {fileID: 310672166}
+        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
+        m_MethodName: OnreturnToMenuBackPress
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1401,7 +1401,7 @@ Transform:
   m_GameObject: {fileID: 99668596}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -52.9, y: 3, z: 0}
+  m_LocalPosition: {x: -55.9, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1710,7 +1710,7 @@ Transform:
   m_GameObject: {fileID: 115062555}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 27.4, y: 3, z: 0}
+  m_LocalPosition: {x: 28.6, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3255,6 +3255,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 310672165}
+  - component: {fileID: 310672166}
   m_Layer: 0
   m_Name: menu
   m_TagString: Untagged
@@ -3280,6 +3281,25 @@ Transform:
   - {fileID: 1717349679}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &310672166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 310672164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3c244cf4cda9d74da3b82212941a39d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuManager
+  mainMenuCanvasGO: {fileID: 1655631265}
+  ControlsAndHowToPlayCanvasGO: {fileID: 1500851726}
+  returnToMenuCanvasGo: {fileID: 1717349678}
+  playerMove: {fileID: 1029292309}
+  mainMenuFirst: {fileID: 2071871325}
+  ControlsAndHowToPlayFirst: {fileID: 1405419681}
+  returnToMenuFirst: {fileID: 98540515}
 --- !u!1 &325659724
 GameObject:
   m_ObjectHideFlags: 0
@@ -3639,9 +3659,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: FrontendManager, Assembly-CSharp
-        m_MethodName: OnreturnToOsPress
+      - m_Target: {fileID: 310672166}
+        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
+        m_MethodName: OnreturnToMenuPress
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4168,9 +4188,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: FrontendManager, Assembly-CSharp
-        m_MethodName: QuitGame
+      - m_Target: {fileID: 310672166}
+        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
+        m_MethodName: QuitToFrontend
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -9715,7 +9735,7 @@ Transform:
   m_GameObject: {fileID: 1019520544}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 32.66, y: 3, z: 0}
+  m_LocalPosition: {x: 31.1, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9944,7 +9964,7 @@ MonoBehaviour:
   m_ActionEvents: []
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
-  m_DefaultActionMap: 
+  m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
 --- !u!114 &1029292311
@@ -12259,6 +12279,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1235269743
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1235269744}
+  m_Layer: 3
+  m_Name: throwPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1235269744
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1235269743}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.87, y: 22.97, z: 7.87}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1815832606}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1240281358
 GameObject:
   m_ObjectHideFlags: 0
@@ -12954,9 +13005,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: FrontendManager, Assembly-CSharp
-        m_MethodName: OnOpenControlsAndHowToPlayPress
+      - m_Target: {fileID: 310672166}
+        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
+        m_MethodName: OnConrollerMenuPress
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -13577,7 +13628,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   destination: {fileID: 1186422681}
-  enemyCanUse: 1
+  enemyCanUse: 0
   playerCanUse: 0
   barrelCanUse: 1
 --- !u!70 &1395025380
@@ -13760,9 +13811,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: FrontendManager, Assembly-CSharp
-        m_MethodName: OnOpenControlsAndHowToPlayBackPress
+      - m_Target: {fileID: 310672166}
+        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
+        m_MethodName: OnConrollerMenuBackPress
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -16814,7 +16865,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1655631266
 RectTransform:
   m_ObjectHideFlags: 0
@@ -19029,6 +19080,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1815832606}
   - component: {fileID: 1815832608}
+  - component: {fileID: 1815832611}
   - component: {fileID: 1815832610}
   - component: {fileID: 1815832607}
   - component: {fileID: 1815832609}
@@ -19052,6 +19104,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1235269744}
   - {fileID: 1289411891}
   m_Father: {fileID: 1562188556}
   m_LocalEulerAnglesHint: {x: 0, y: 110, z: 0}
@@ -19090,12 +19143,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BarrelSpawner
   anim: {fileID: 1815832607}
-  barrelPrefab: {fileID: 5707443391652663331, guid: 53b821f29f570424182f2a8fc8f35cbe, type: 3}
-  pointA: {fileID: 2104465998}
-  pointB: {fileID: 1019520545}
   spawnTimeOne: 4
   spawnTimeTwo: 6
-  spawnPosition: {x: -188, y: -60, z: 0}
 --- !u!60 &1815832609
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -19320,6 +19369,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damage
   damage: 100
+--- !u!114 &1815832611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1815832605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 971610b7e955f294a88a88345439d8bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyThrow
+  pointA: {fileID: 2104465998}
+  pointB: {fileID: 1019520545}
+  barrelPrefab: {fileID: 5707443391652663331, guid: 53b821f29f570424182f2a8fc8f35cbe, type: 3}
+  throwPoint: {fileID: 1235269744}
+  throwForce: 20
+  upwardForce: -15
 --- !u!1 &1820438938
 GameObject:
   m_ObjectHideFlags: 0
@@ -21761,9 +21828,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: FrontendManager, Assembly-CSharp
-        m_MethodName: LoadGame
+      - m_Target: {fileID: 310672166}
+        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
+        m_MethodName: OnResumePress
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -22093,7 +22160,7 @@ Transform:
   m_GameObject: {fileID: 2104465997}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -60.09, y: 3, z: 0}
+  m_LocalPosition: {x: -58.73, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

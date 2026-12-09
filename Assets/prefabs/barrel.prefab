@@ -145,7 +145,8 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
-  speed: 20
+  moveSpeed: 15
+  fallingGravity: 200
   teleportChance: 0.2
 --- !u!114 &6400634807864441269
 MonoBehaviour:
