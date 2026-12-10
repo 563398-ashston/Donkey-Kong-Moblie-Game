@@ -7,6 +7,7 @@ public class BarrelDestroyer : MonoBehaviour
         if (collision.CompareTag("Barrel"))
         {
             Destroy(collision.gameObject);
+            AudioManager.instance.PlaySFX("BarrelBreak");
         }
     }
 }

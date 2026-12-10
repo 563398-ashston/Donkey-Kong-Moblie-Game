@@ -64,6 +64,8 @@ public class PlayerMovement : MonoBehaviour
 
         bool isMoving = Mathf.Abs(horizontal) > 0.1f;
         anim.SetBool("walk", isMoving && !isRunning);
+
+
         anim.SetBool("run", isMoving && isRunning);
     }
 
@@ -74,6 +76,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (grounded && jumpAction.WasPressedThisFrame())
         {
+            AudioManager.instance.PlaySFX("MarioJump");
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpingPower);
             jumpAnimationTimer = 0f;
         }

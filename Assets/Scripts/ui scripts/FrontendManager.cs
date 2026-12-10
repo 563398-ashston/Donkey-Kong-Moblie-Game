@@ -6,14 +6,14 @@ public class FrontendManager : MonoBehaviour
 {
     [Header("Menu Objects")]
     [SerializeField] private GameObject frontendCanvasGO;
-    [SerializeField] private GameObject settingsCanvasGO;
+    //[SerializeField] private GameObject settingsCanvasGO;
     [SerializeField] private GameObject returnToOsCanvasGO;
     [SerializeField] private GameObject controlsAndHowToPlayCanvasGO;
     [SerializeField] private GameObject audioCanvasGO;
 
     [Header("First Selected Objects")]
     [SerializeField] private GameObject frontendFirst;
-    [SerializeField] private GameObject settingsFirst;
+    //[SerializeField] private GameObject settingsFirst;
     [SerializeField] private GameObject returnToOsFirst;
     [SerializeField] private GameObject controlsAndHowToPlayFirst;
     [SerializeField] private GameObject audioCanvasFirst;
@@ -22,13 +22,11 @@ public class FrontendManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //AudioManager.instance.PlayMusic("MainMenu");
-
         frontendCanvasGO.SetActive(true);
-        settingsCanvasGO.SetActive(false);
+        //settingsCanvasGO.SetActive(false);
         returnToOsCanvasGO.SetActive(false);
         controlsAndHowToPlayCanvasGO.SetActive(false);
-        audioCanvasGO.SetActive(false);
+        //audioCanvasGO.SetActive(false);
     }
 
     private void OpenFrontend()

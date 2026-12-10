@@ -1636,6 +1636,99 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1119724635}
   m_CullTransparentMesh: 1
+--- !u!1 &1139145251
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1139145253}
+  - component: {fileID: 1139145252}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1139145252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1139145251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9f94463683e96a4897a43e370ff36bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  sounds:
+  - name: FrontendMusic
+    clip: {fileID: 8300000, guid: 421d33525b115734fba52dce7fcec23e, type: 3}
+    volume: 0.336
+    pitch: 1
+    source: {fileID: 0}
+    loop: 1
+  - name: InGameMusic
+    clip: {fileID: 8300000, guid: 83c9c52f15be236418a22accde2dbced, type: 3}
+    volume: 0.302
+    pitch: 1
+    source: {fileID: 0}
+    loop: 1
+  - name: MarioWalk
+    clip: {fileID: 8300000, guid: c14fb21adf0d35f4fabbf4afc339c6f0, type: 3}
+    volume: 1
+    pitch: 1
+    source: {fileID: 0}
+    loop: 0
+  - name: MarioRun
+    clip: {fileID: 8300000, guid: 5cd6b64a652dd5b468e0feb50533825c, type: 3}
+    volume: 1
+    pitch: 1
+    source: {fileID: 0}
+    loop: 0
+  - name: MarioJump
+    clip: {fileID: 8300000, guid: fb4fef802d350f841931f0b24bfdb944, type: 3}
+    volume: 1
+    pitch: 1
+    source: {fileID: 0}
+    loop: 0
+  - name: Teleporter
+    clip: {fileID: 8300000, guid: 485b4066ae8705745b5328fee16c2dbf, type: 3}
+    volume: 0.184
+    pitch: 1
+    source: {fileID: 0}
+    loop: 0
+  - name: BarrelBreak
+    clip: {fileID: 8300000, guid: de932d31658d3b941811a2c856de8bc8, type: 3}
+    volume: 0.184
+    pitch: 1
+    source: {fileID: 0}
+    loop: 0
+  - name: MarioDeath
+    clip: {fileID: 8300000, guid: a11fde7f807c8bc43affdf8e92ba830b, type: 3}
+    volume: 1
+    pitch: 1
+    source: {fileID: 0}
+    loop: 0
+--- !u!4 &1139145253
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1139145251}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1272667890
 GameObject:
   m_ObjectHideFlags: 0
@@ -3110,3 +3203,4 @@ SceneRoots:
   - {fileID: 666227428}
   - {fileID: 68090897}
   - {fileID: 1973334429}
+  - {fileID: 1139145253}

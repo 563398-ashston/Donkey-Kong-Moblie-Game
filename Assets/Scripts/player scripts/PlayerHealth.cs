@@ -1,53 +1,79 @@
-using System;
-using Unity.VisualScripting;
+
+using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
-    public int health;
-    public int maxHealth = 100;
+    [Header("Health")]
+    [SerializeField] private int maxHealth = 3;
+    private int currentHealth;
 
-    //public GameObject gameOverCanvas;
+    [Header("Game Over")]
+    [SerializeField] private GameObject gameOverCanvas;
+    [SerializeField] private float deathDelay = 3f;
+
+    private bool isDead;
 
     private void Start()
     {
-        health = maxHealth;
+        currentHealth = maxHealth;
+
+        if (gameOverCanvas != null)
+            gameOverCanvas.SetActive(false);
     }
 
-    /*
-    public void Update()
+    public void TakeDamage(int damage)
     {
-        if (slider != null)
-        {
-            slider.value = health;
-            slider.maxValue = maxHealth;
+        if (isDead)
+            return;
 
-        }
-    }
-    */
+        currentHealth -= damage;
 
-    public void TakeDamage(int amount)
-    {
-        health -= amount;
-        //slider.value = health;
-
-        if (health <= 0)
-        {
+        if (currentHealth <= 0)
             Die();
-        }
-
     }
-    public void Die()
-    {
-        //gameOverCanvas.SetActive(true);
 
-        Destroy(gameObject, 0f);
-        Debug.Log("player died");
+    private void Die()
+    {
+        if (isDead)
+            return;
+
+        isDead = true;
+
+        // Pause the background music.
+        AudioManager.instance.PauseMusic();
+
+        // Play the death sound.
+        AudioManager.instance.PlaySFX("MarioDeath");
+
+        // Wait before displaying the Game Over canvas.
+        StartCoroutine(ShowGameOver());
+    }
+
+    private IEnumerator ShowGameOver()
+    {   
+        Time.timeScale = 0f;
+        
+        yield return new WaitForSecondsRealtime(deathDelay);
+
+        if (gameOverCanvas != null)
+        {
+            gameOverCanvas.SetActive(true);
+        }
     }
 
     public void ResetHealth()
     {
-        health = maxHealth;
+        currentHealth = maxHealth;
+        isDead = false;
+
+        Time.timeScale = 1f;
+
+        if (gameOverCanvas != null)
+        {
+            gameOverCanvas.SetActive(false);
+        }
+
+        AudioManager.instance.ResumeMusic();
     }
 }

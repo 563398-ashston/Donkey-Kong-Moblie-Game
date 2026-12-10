@@ -9,7 +9,10 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject mainMenuCanvasGO;
     [SerializeField] private GameObject ControlsAndHowToPlayCanvasGO;
     [SerializeField] private GameObject returnToMenuCanvasGo;
-    
+    [SerializeField] private GameObject gameOverCanvasGo;
+    //[SerializeField] private GameObject gameWinCanvasGo;
+
+
     [Header("Player Scripts to Deactivate on Pause")]
     [SerializeField] private PlayerMovement playerMove;
 
@@ -17,6 +20,9 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject mainMenuFirst;
     [SerializeField] private GameObject ControlsAndHowToPlayFirst;
     [SerializeField] private GameObject returnToMenuFirst;
+    [SerializeField] private GameObject gameOverFirst;
+    //[SerializeField] private GameObject gameWinFirst;
+
 
     private InputAction MenuClose;
 
@@ -24,8 +30,6 @@ public class MenuManager : MonoBehaviour
 
     private void Start()
     {
-        //AudioManager.instance.PlayMusic("background music");
-
         PlayerInput playerInput = playerMove.GetComponent<PlayerInput>();
 
         MenuClose = playerInput.actions.FindAction("Player/MenuClose");
@@ -35,6 +39,8 @@ public class MenuManager : MonoBehaviour
         mainMenuCanvasGO.SetActive(false);
         ControlsAndHowToPlayCanvasGO.SetActive(false);
         returnToMenuCanvasGo.SetActive(false);
+        gameOverCanvasGo.SetActive(false);
+        //gameWinCanvasGo.SetActive(false);
 
         Time.timeScale = 1f;
     }
@@ -67,10 +73,8 @@ public class MenuManager : MonoBehaviour
         OpenMainMenu();
     }
 
-
     public void Unpause()
     {
-
         ispaused = false;
         Time.timeScale = 1f;
 
@@ -79,16 +83,14 @@ public class MenuManager : MonoBehaviour
         CloseAllMenus();
     }
     
-
-
-
-
     //open canvas code
     private void OpenMainMenu()
     {
         mainMenuCanvasGO.SetActive(true);
         ControlsAndHowToPlayCanvasGO.SetActive(false);
         returnToMenuCanvasGo.SetActive(false);
+        gameOverCanvasGo.SetActive(false);
+        //gameWinCanvasGo.SetActive(false);
 
         EventSystem.current.SetSelectedGameObject(mainMenuFirst);
     }
@@ -98,6 +100,8 @@ public class MenuManager : MonoBehaviour
         mainMenuCanvasGO.SetActive(false);
         ControlsAndHowToPlayCanvasGO.SetActive(true);
         returnToMenuCanvasGo.SetActive(false);
+        gameOverCanvasGo.SetActive(false);
+        //gameWinCanvasGo.SetActive(false);
 
         EventSystem.current.SetSelectedGameObject(ControlsAndHowToPlayFirst);
     }
@@ -107,10 +111,22 @@ public class MenuManager : MonoBehaviour
         mainMenuCanvasGO.SetActive(false);
         ControlsAndHowToPlayCanvasGO.SetActive(false);
         returnToMenuCanvasGo.SetActive(true);
+        gameOverCanvasGo.SetActive(false);
+        //gameWinCanvasGo.SetActive(false);
 
         EventSystem.current.SetSelectedGameObject(returnToMenuFirst);
     }
 
+    private void OpenGameOver()
+    {
+        mainMenuCanvasGO.SetActive(false);
+        ControlsAndHowToPlayCanvasGO.SetActive(false);
+        returnToMenuCanvasGo.SetActive(false);
+        gameOverCanvasGo.SetActive(true);
+        //gameWinCanvasGo.SetActive(false);
+
+        EventSystem.current.SetSelectedGameObject(gameOverFirst);
+    }
 
     //close canvas code
     private void CloseAllMenus()
@@ -118,6 +134,9 @@ public class MenuManager : MonoBehaviour
         mainMenuCanvasGO.SetActive(false);
         ControlsAndHowToPlayCanvasGO.SetActive(false);
         returnToMenuCanvasGo.SetActive(false);
+        gameOverCanvasGo.SetActive(false);
+        //gameWinCanvasGo.SetActive(false);
+
 
         EventSystem.current.SetSelectedGameObject(null);
     }

@@ -29,6 +29,7 @@ public class PlayerTeleport : MonoBehaviour
                 if (teleporter != null && teleporter.playerCanUse)
                 {
                     transform.position = teleporter.GetDestination().position;
+                    AudioManager.instance.PlaySFX("Teleporter");
                 }
             }
         }
