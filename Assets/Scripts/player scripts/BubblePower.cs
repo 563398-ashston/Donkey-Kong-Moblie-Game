@@ -11,6 +11,9 @@ public class ShieldPickup : MonoBehaviour
         {
             health.ActivateShield();
 
+            AudioManager.instance.PlaySFX("BubbleEquip");
+
+
             Destroy(gameObject);
         }
     }

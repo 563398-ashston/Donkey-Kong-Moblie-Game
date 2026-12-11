@@ -37,6 +37,7 @@ public class PlayerHealth : MonoBehaviour
         // Shield absorbs the hit and disappears.
         if (hasShield)
         {
+            AudioManager.instance.PlaySFX("BubbleBreak");
             hasShield = false;
             shieldBubble.SetActive(false);
             return;
