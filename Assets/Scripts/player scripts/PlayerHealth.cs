@@ -12,7 +12,11 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private GameObject gameOverCanvas;
     [SerializeField] private float deathDelay = 3f;
 
+    [Header("Shield")]
+    [SerializeField] private GameObject shieldBubble;
+
     private bool isDead;
+    private bool hasShield;
 
     private void Start()
     {
@@ -20,6 +24,9 @@ public class PlayerHealth : MonoBehaviour
 
         if (gameOverCanvas != null)
             gameOverCanvas.SetActive(false);
+
+        if (shieldBubble != null)
+            shieldBubble.SetActive(false);
     }
 
     public void TakeDamage(int damage)
@@ -27,10 +34,27 @@ public class PlayerHealth : MonoBehaviour
         if (isDead)
             return;
 
+        // Shield absorbs the hit and disappears.
+        if (hasShield)
+        {
+            hasShield = false;
+            shieldBubble.SetActive(false);
+            return;
+        }
+
         currentHealth -= damage;
 
         if (currentHealth <= 0)
             Die();
+    }
+
+    public void ActivateShield()
+    {
+        if (isDead || shieldBubble == null)
+            return;
+
+        hasShield = true;
+        shieldBubble.SetActive(true);
     }
 
     private void Die()
@@ -40,39 +64,35 @@ public class PlayerHealth : MonoBehaviour
 
         isDead = true;
 
-        // Pause the background music.
         AudioManager.instance.PauseMusic();
-
-        // Play the death sound.
         AudioManager.instance.PlaySFX("MarioDeath");
 
-        // Wait before displaying the Game Over canvas.
         StartCoroutine(ShowGameOver());
     }
 
     private IEnumerator ShowGameOver()
-    {   
+    {
         Time.timeScale = 0f;
-        
+
         yield return new WaitForSecondsRealtime(deathDelay);
 
         if (gameOverCanvas != null)
-        {
             gameOverCanvas.SetActive(true);
-        }
     }
 
     public void ResetHealth()
     {
         currentHealth = maxHealth;
         isDead = false;
+        hasShield = false;
+
+        if (shieldBubble != null)
+            shieldBubble.SetActive(false);
 
         Time.timeScale = 1f;
 
         if (gameOverCanvas != null)
-        {
             gameOverCanvas.SetActive(false);
-        }
 
         AudioManager.instance.ResumeMusic();
     }
