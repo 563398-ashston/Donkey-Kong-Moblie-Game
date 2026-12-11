@@ -14,6 +14,9 @@ public class EnemyThrow : MonoBehaviour
 
     public void ThrowBarrel()
     {
+        AudioManager.instance.PlaySFX("DKRoar");
+
+
         GameObject newBarrel = Instantiate(barrelPrefab, throwPoint.position, Quaternion.identity);
 
         Rigidbody2D rb = newBarrel.GetComponent<Rigidbody2D>();

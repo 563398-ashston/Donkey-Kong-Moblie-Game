@@ -15,7 +15,6 @@ public class WinGame : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Debug.Log("Player hit win collider");
             gameWinCanvasGo.SetActive(true);
 
             Time.timeScale = 0f;

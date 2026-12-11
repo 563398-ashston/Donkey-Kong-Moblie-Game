@@ -47,7 +47,6 @@ public class AudioManager : MonoBehaviour
 
     private void Start()
     {
-        // Also choose music for the scene the game starts in.
         PlayMusicForScene(SceneManager.GetActiveScene().name);
     }
 
@@ -82,11 +81,9 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-        // Don't restart the same track if it is already playing.
         if (currentMusic == soundName && newMusic.source.isPlaying)
             return;
 
-        // Stop the previous music.
         if (!string.IsNullOrEmpty(currentMusic))
         {
             Sound oldMusic = System.Array.Find(
@@ -113,9 +110,44 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-        // PlayOneShot allows the same effect to play again without
-        // restarting an effect that is already playing.
         sound.source.PlayOneShot(sound.clip);
+    }
+
+    // Play looping sound effects
+    public void PlayLoopingSFX(string soundName)
+    {
+        Sound sound = System.Array.Find(
+            sounds, item => item.name == soundName
+        );
+
+        if (sound == null)
+        {
+            Debug.LogWarning("Sound effect not found: " + soundName);
+            return;
+        }
+
+        if (!sound.source.isPlaying)
+        {
+            sound.source.loop = true;
+            sound.source.clip = sound.clip;
+            sound.source.Play();
+        }
+    }
+
+    // Stop a sound effect
+    public void StopSFX(string soundName)
+    {
+        Sound sound = System.Array.Find(
+            sounds, item => item.name == soundName
+        );
+
+        if (sound == null)
+        {
+            Debug.LogWarning("Sound effect not found: " + soundName);
+            return;
+        }
+
+        sound.source.Stop();
     }
 
     public void PauseMusic()

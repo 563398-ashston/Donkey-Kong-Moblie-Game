@@ -63,10 +63,36 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = new Vector2(horizontal * currentSpeed, rb.linearVelocity.y);
 
         bool isMoving = Mathf.Abs(horizontal) > 0.1f;
+
         anim.SetBool("walk", isMoving && !isRunning);
-
-
         anim.SetBool("run", isMoving && isRunning);
+
+        HandleMovementAudio();
+    }
+
+    private void HandleMovementAudio()
+    {
+        bool isMoving = Mathf.Abs(horizontal) > 0.1f;
+        bool grounded = IsGrounded();
+
+        bool walking = isMoving && !isRunning && grounded;
+        bool running = isMoving && isRunning && grounded;
+
+        if (walking)
+        {
+            AudioManager.instance.PlayLoopingSFX("MarioWalk");
+            AudioManager.instance.StopSFX("MarioRun");
+        }
+        else if (running)
+        {
+            AudioManager.instance.PlayLoopingSFX("MarioRun");
+            AudioManager.instance.StopSFX("MarioWalk");
+        }
+        else
+        {
+            AudioManager.instance.StopSFX("MarioWalk");
+            AudioManager.instance.StopSFX("MarioRun");
+        }
     }
 
     private void Jump()
@@ -77,6 +103,7 @@ public class PlayerMovement : MonoBehaviour
         if (grounded && jumpAction.WasPressedThisFrame())
         {
             AudioManager.instance.PlaySFX("MarioJump");
+
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpingPower);
             jumpAnimationTimer = 0f;
         }
@@ -90,21 +117,18 @@ public class PlayerMovement : MonoBehaviour
         else
         {
             jumpAnimationTimer += Time.deltaTime;
+
             bool playJump = holdingJump && jumpAnimationTimer < maxJumpAnimationTime;
+
             anim.SetBool("jump", playJump);
             anim.SetBool("fall", !playJump);
         }
-
-        /*
-        if (!holdingJump && rb.linearVelocity.y > 0f)
-        {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * 0.5f);
-        }
-        */
     }
 
     private bool IsGrounded()
     {
-        return Physics2D.OverlapCircle(groundCheck.position, 0.3f, groundLayer) != null;
+        return Physics2D.OverlapCircle(
+            groundCheck.position, 0.3f, groundLayer
+        ) != null;
     }
 }
